@@ -34,11 +34,6 @@ Projeto prático desenvolvido no **Cisco Packet Tracer** com o objetivo de imple
 
 ---
 
-
-## 🎥 Teste de Failover na Prática
-
-(Tst.mp4)
-
 **Cenário validado:**
 1. Ping contínuo (`ping -t 8.8.8.8`) iniciado a partir do `PC1` trafegando pelo `R1` (Ativo).
 2. Simulação de falha crítica no `R1`.
