@@ -6,7 +6,7 @@ Projeto prático desenvolvido no **Cisco Packet Tracer** com o objetivo de imple
 
 ## 🗺️ Topologia da Rede
 
-![Topologia da Rede](topologia.png)
+![Topologia da Rede](Topologia.png)
 
 
 ---
