@@ -1,0 +1,21 @@
+enable
+configure terminal
+hostname SW-Acesso
+
+vlan 10
+ name CORPORATIVA
+exit
+
+spanning-tree mode rapid-pvst
+
+interface range gigabitEthernet 0/1 - 2
+ switchport mode trunk
+ switchport trunk allowed vlan 10
+
+interface range fastEthernet 0/1 - 2
+ switchport mode access
+ switchport access vlan 10
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+end
+write memory

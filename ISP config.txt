@@ -1,0 +1,29 @@
+enable
+configure terminal
+hostname ISP
+
+interface gigabitEthernet 0/0
+ description Link_R1_Primario
+ ip address 10.0.1.1 255.255.255.252
+ no shutdown
+
+interface gigabitEthernet 0/1
+ description Link_R2_Backup
+ ip address 10.0.2.1 255.255.255.252
+ ip ospf cost 20
+ no shutdown
+
+interface gigabitEthernet 0/2
+ description Link_Servidor_Nuvem
+ ip address 8.8.8.1 255.255.255.0
+ no shutdown
+exit
+
+router ospf 1
+ router-id 1.1.1.1
+ network 10.0.1.0 0.0.0.3 area 0
+ network 10.0.2.0 0.0.0.3 area 0
+ network 8.8.8.0 0.0.0.255 area 0
+ passive-interface gigabitEthernet 0/2
+end
+write memory
